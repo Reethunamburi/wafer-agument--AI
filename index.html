@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WaferAugment AI | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>WaferAugment <span>AI</span></h2>
+
+        <nav>
+            <a href="#" class="active">Dashboard</a>
+            <a href="#uploadSection">Dataset Upload</a>
+            <a href="#augmentationSection">Augmentation Studio</a>
+            <a href="#classAnalysis">Class Analysis</a>
+            <a href="#comparisonSection">Before & After</a>
+            <a href="#analyticsSection">Visual Analytics</a>
+            <a href="#resultsSection">Results</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Semiconductor AI Platform</p>
+            <small>Version 1.0</small>
+        </div>
+    </div>
+
+    <main class="main-content">
+
+        <header>
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome to your AI-powered wafer defect augmentation platform.</p>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                <div class="status">● System Ready</div>
+
+                <button type="button" id="clearResultsBtn"
+                    style="background:#e59b35; color:white;">
+                    Clear Results
+                </button>
+
+                <button type="button" id="resetAllBtn"
+                    style="background:#dc4545; color:white;">
+                    Reset All
+                </button>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">SEMICONDUCTOR INTELLIGENCE</p>
+                <h2>Wafer Defect Augmentation</h2>
+                <p>Enhance rare defect images and build a balanced dataset using image augmentation.</p>
+            </div>
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <p>Total Images</p>
+                <h2 id="totalImages">0</h2>
+                <small>Uploaded images</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Defect Classes</p>
+                <h2 id="totalClasses">0</h2>
+                <small>Detected categories</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Augmented Images</p>
+                <h2 id="augmentedImages">0</h2>
+                <small>Generated images</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Dataset Status</p>
+                <h2 id="datasetStatus">Empty</h2>
+                <small>Current dataset</small>
+            </div>
+
+        </section>
+
+        <!-- IMAGE UPLOAD -->
+        <section class="workspace" id="uploadSection">
+
+            <div class="section-heading">
+                <h2>Get Started</h2>
+                <p>Upload your wafer defect dataset to begin.</p>
+            </div>
+
+            <div class="upload-box">
+                <div class="upload-icon">↑</div>
+
+                <h3>Upload Wafer Images</h3>
+                <p>Select your original semiconductor defect images.</p>
+
+                <input type="file" id="imageInput"
+                       accept=".png,.jpg,.jpeg" multiple hidden>
+
+                <button type="button"
+                        onclick="document.getElementById('imageInput').click()">
+                    Choose Images
+                </button>
+
+                <p id="fileMessage">No images selected</p>
+
+                <div id="imagePreview"></div>
+
+                <button type="button" id="uploadBtn">
+                    Upload to Server
+                </button>
+
+                <p id="uploadMessage"></p>
+
+                <small>Supported formats: PNG, JPG, JPEG</small>
+            </div>
+
+        </section>
+
+        <!-- DEFECT CLASS ANALYSIS -->
+        <section class="workspace" id="classAnalysis">
+
+            <div class="section-heading">
+                <h2>Defect Class Analysis</h2>
+                <p>View the number of uploaded images in each detected category.</p>
+            </div>
+
+            <div class="upload-box">
+                <div id="classList">
+                    Loading defect classes...
+                </div>
+            </div>
+
+        </section>
+
+        <!-- AUGMENTATION STUDIO -->
+        <section class="workspace" id="augmentationSection">
+
+            <div class="section-heading">
+                <h2>Augmentation Studio</h2>
+                <p>Generate new wafer defect images using image augmentation.</p>
+            </div>
+
+            <div class="upload-box">
+
+                <button type="button" id="augmentBtn">
+                    Start Augmentation
+                </button>
+
+                <p id="augmentMessage"></p>
+
+                <h3>Generated Images</h3>
+                <div id="augmentedGallery"></div>
+
+            </div>
+
+        </section>
+
+        <!-- BEFORE AND AFTER COMPARISON -->
+        <section class="workspace" id="comparisonSection">
+
+            <div class="section-heading">
+                <h2>Before & After Comparison</h2>
+                <p>Compare original wafer images with their augmented versions.</p>
+            </div>
+
+            <div class="upload-box">
+
+                <button type="button" id="compareBtn">
+                    Show Image Comparison
+                </button>
+
+                <p id="comparisonMessage">
+                    Click the button to view original and augmented images.
+                </p>
+
+                <div id="comparisonGallery"></div>
+
+            </div>
+
+        </section>
+
+        <!-- VISUAL ANALYTICS -->
+        <section class="workspace" id="analyticsSection">
+
+            <div class="section-heading">
+                <h2>Visual Analytics</h2>
+                <p>Visual representation of dataset distribution and augmentation.</p>
+            </div>
+
+            <div class="upload-box">
+
+                <h3>Defect Class Distribution</h3>
+                <canvas id="classChart"></canvas>
+
+            </div>
+
+            <div class="upload-box">
+
+                <h3>Original vs Augmented Images</h3>
+                <canvas id="imageChart"></canvas>
+
+            </div>
+
+            <p id="chartMessage"></p>
+
+        </section>
+
+        <!-- RESULTS -->
+        <section class="workspace" id="resultsSection">
+
+            <div class="section-heading">
+                <h2>Results</h2>
+                <p>Your dataset and augmentation summary.</p>
+            </div>
+
+            <div class="upload-box">
+
+                <h3>Project Results Summary</h3>
+
+                <p>Original Images: <strong id="resultOriginal">0</strong></p>
+
+                <p>Augmented Images: <strong id="resultAugmented">0</strong></p>
+
+                <p>Total Dataset Images: <strong id="resultTotal">0</strong></p>
+
+                <p>Recognized Defect Classes: <strong id="resultClasses">0</strong></p>
+
+            </div>
+
+            <div class="upload-box">
+
+                <h3>Download Augmented Dataset</h3>
+
+                <p>Download all generated wafer defect images in one ZIP file.</p>
+
+                <button type="button" id="downloadBtn">
+                    Download Dataset ZIP
+                </button>
+
+                <p id="downloadMessage"></p>
+
+            </div>
+
+        </section>
+
+        <footer>
+            WaferAugment AI © 2026 | Semiconductor Defect Augmentation
+        </footer>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+    <!-- CLEAR AND RESET BUTTON FUNCTIONS -->
+    <script>
+    document.getElementById("clearResultsBtn").addEventListener("click", async function () {
+
+        if (!confirm("Delete all generated augmented images?")) {
+            return;
+        }
+
+        try {
+            const response = await fetch("/clear-results", {
+                method: "POST"
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "Unable to clear results");
+            }
+
+            alert(data.message || "Augmented results cleared successfully!");
+            location.reload();
+
+        } catch (error) {
+            alert("Error: " + error.message);
+        }
+    });
+
+
+    document.getElementById("resetAllBtn").addEventListener("click", async function () {
+
+        if (!confirm("WARNING: This will delete ALL uploaded images and augmented results. Continue?")) {
+            return;
+        }
+
+        try {
+            const response = await fetch("/reset", {
+                method: "POST"
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "Unable to reset");
+            }
+
+            alert(data.message || "Project reset successfully!");
+            location.reload();
+
+        } catch (error) {
+            alert("Error: " + error.message);
+        }
+    });
+    </script>
+
+</body>
+</html>
